@@ -23,5 +23,11 @@ namespace DLWebsiteWithAuth
         public string ContactNumber { get; set; }
         public Nullable<System.DateTime> DateOfBirth { get; set; }
         public string GuidNo { get; set; }
+        public Nullable<bool> EmailSent { get; set; }
+        public Nullable<System.DateTime> EmailSentDateTime { get; set; }
+        public Nullable<bool> IsLinkOpen { get; set; }
+        public Nullable<bool> IsFormSubmitted { get; set; }
+        public Nullable<System.DateTime> DateLinkOpen { get; set; }
+        public Nullable<System.DateTime> DateFormSubmitted { get; set; }
     }
 }

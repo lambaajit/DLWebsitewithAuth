@@ -406,58 +406,90 @@ namespace DLWebsiteWithAuth.Controllers
         }
 
 
-        public ActionResult DataClaimBreach(int? Id = 0, string _g = null)
+        public ActionResult DataClaimBreach(string Id = null)
         {
             WEBDLEntities db = new WEBDLEntities();
-            var dataClaimBreachInitialForm = db.DataClaimBreachInitialForms.Where(x => x.GuidNo == _g && x.Id == Id).FirstOrDefault();
-            if (dataClaimBreachInitialForm == null)
+            var dataClaimBreachInitialForm = db.DataClaimBreachInitialForms.Where(x => x.GuidNo == Id).FirstOrDefault();
+            var dataClaimBreachExistingRecord = db.DataClaimBreaches.Where(x => x.ReferenceGUID == Id).FirstOrDefault();
+            if (dataClaimBreachInitialForm == null || dataClaimBreachExistingRecord != null)
                 return RedirectToAction("Confirmation", "Home", new { id = 9 });
             else
             {
-                DataClaimBreach dataClaimBreach = new DataClaimBreach() {
-                     FullName = dataClaimBreachInitialForm.Name,
-                      email = dataClaimBreachInitialForm.Email,
-                      IndigoClientId = dataClaimBreachInitialForm.Id,
-                      ClientCode = dataClaimBreachInitialForm.ClientCode
+                dataClaimBreachInitialForm.IsLinkOpen = true;
+                dataClaimBreachInitialForm.DateLinkOpen = DateTime.Now;
+                db.Entry(dataClaimBreachInitialForm).State = System.Data.Entity.EntityState.Modified;
+                db.SaveChanges();
 
+                DataClaimBreach dataClaimBreach = new DataClaimBreach() {
+                      IndigoClientId = dataClaimBreachInitialForm.Id,
+                      ClientCode = dataClaimBreachInitialForm.ClientCode,
+                      ReferenceGUID = dataClaimBreachInitialForm.GuidNo,
+                      Answer4TotalFee = "0"
                 };
                 return View(dataClaimBreach);
             }
         }
 
         [HttpPost]
-        public ActionResult DataClaimBreachPost(DLWebsiteWithAuth.DataClaimBreach dataClaimBreach, HttpPostedFileBase Answer1Filename, HttpPostedFileBase Answer3Filename, HttpPostedFileBase Answer4Filename, HttpPostedFileBase Answer10Filename)
+        public ActionResult DataClaimBreachPost(DLWebsiteWithAuth.DataClaimBreach dataClaimBreach, HttpPostedFileBase Answer1FileUpload, HttpPostedFileBase Answer3FileUpload, HttpPostedFileBase Answer4FileUpload, HttpPostedFileBase Answer10FileUpload, HttpPostedFileBase ProofOfIdFileUpload, HttpPostedFileBase ProofOfAddressFileUpload)
         {
             WEBDLEntities db = new WEBDLEntities();
+
+            
+            var _lastId = db.DataClaimBreaches.Select(x => x.Id).DefaultIfEmpty(0).Max();
+            _lastId = _lastId + 1;
+
+            if (Answer1FileUpload != null && Answer1FileUpload.ContentLength > 100)
+            {
+                var fileext = Answer1FileUpload.FileName.Substring(Answer1FileUpload.FileName.LastIndexOf("."));
+                Answer1FileUpload.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer1Filename" + fileext);
+                dataClaimBreach.Answer1Filename = Answer1FileUpload.FileName;
+            }
+
+            if (Answer3FileUpload != null && Answer3FileUpload.ContentLength > 100)
+            {
+                var fileext = Answer3FileUpload.FileName.Substring(Answer3FileUpload.FileName.LastIndexOf("."));
+                Answer3FileUpload.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer3Filename" + fileext);
+                dataClaimBreach.Answer3Filename = Answer3FileUpload.FileName;
+            }
+
+            if (Answer4FileUpload != null && Answer4FileUpload.ContentLength > 100)
+            {
+                var fileext = Answer4FileUpload.FileName.Substring(Answer4FileUpload.FileName.LastIndexOf("."));
+                Answer4FileUpload.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer4Filename" + fileext);
+                dataClaimBreach.Answer4Filename = Answer4FileUpload.FileName;
+            }
+
+            if (Answer10FileUpload != null && Answer10FileUpload.ContentLength > 100)
+            {
+                var fileext = Answer10FileUpload.FileName.Substring(Answer10FileUpload.FileName.LastIndexOf("."));
+                Answer10FileUpload.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer10Filename" + fileext);
+                dataClaimBreach.Answer10Filename = Answer10FileUpload.FileName;
+            }
+            if (ProofOfIdFileUpload != null && ProofOfIdFileUpload.ContentLength > 100)
+            {
+                var fileext = ProofOfIdFileUpload.FileName.Substring(ProofOfIdFileUpload.FileName.LastIndexOf("."));
+                ProofOfIdFileUpload.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_ProofOfIdFileName" + fileext);
+                dataClaimBreach.ProofOfIdFileName = ProofOfIdFileUpload.FileName;
+            }
+            if (ProofOfAddressFileUpload != null && ProofOfAddressFileUpload.ContentLength > 100)
+            {
+                var fileext = ProofOfAddressFileUpload.FileName.Substring(ProofOfAddressFileUpload.FileName.LastIndexOf("."));
+                ProofOfAddressFileUpload.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_ProofOfAddress" + fileext);
+                dataClaimBreach.ProofOfAddress = ProofOfAddressFileUpload.FileName;
+            }
+
             db.DataClaimBreaches.Add(dataClaimBreach);
             db.SaveChanges();
 
-            var _lastId = db.DataClaimBreaches.Max(x => x.Id);
-
-            if (Answer1Filename != null && Answer1Filename.ContentLength > 100)
+            var dataClaimBreachInitialForm = db.DataClaimBreachInitialForms.Where(x => x.GuidNo == dataClaimBreach.ReferenceGUID).FirstOrDefault();
+            if (dataClaimBreachInitialForm != null)
             {
-                var fileext = Answer1Filename.FileName.Substring(Answer1Filename.FileName.LastIndexOf("."));
-                Answer1Filename.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer1Filename" + fileext);
+                dataClaimBreachInitialForm.IsFormSubmitted = true;
+                dataClaimBreachInitialForm.DateFormSubmitted = DateTime.Now;
+                db.Entry(dataClaimBreachInitialForm).State = System.Data.Entity.EntityState.Modified;
+                db.SaveChanges();
             }
-
-            if (Answer3Filename != null && Answer3Filename.ContentLength > 100)
-            {
-                var fileext = Answer3Filename.FileName.Substring(Answer3Filename.FileName.LastIndexOf("."));
-                Answer3Filename.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer3Filename" + fileext);
-            }
-
-            if (Answer4Filename != null && Answer4Filename.ContentLength > 100)
-            {
-                var fileext = Answer4Filename.FileName.Substring(Answer4Filename.FileName.LastIndexOf("."));
-                Answer4Filename.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer4Filename" + fileext);
-            }
-
-            if (Answer10Filename != null && Answer10Filename.ContentLength > 100)
-            {
-                var fileext = Answer10Filename.FileName.Substring(Answer10Filename.FileName.LastIndexOf("."));
-                Answer10Filename.SaveAs(Server.MapPath("~") + "/DataBreachClaim/" + _lastId + "_Answer10Filename" + fileext);
-            }
-
             return RedirectToAction("Confirmation", "Home", new { id = 8 });
         }
 

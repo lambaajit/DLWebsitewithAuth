@@ -185,6 +185,12 @@
           <Property Name="Answer11FilenameWitness2" Type="varchar(max)" />
           <Property Name="DateEntered" Type="datetime" />
           <Property Name="ClientCode" Type="varchar(max)" />
+          <Property Name="ContactNumber" Type="varchar(max)" />
+          <Property Name="LegalAidReference" Type="varchar(max)" />
+          <Property Name="ProofOfIdFileName" Type="varchar(max)" />
+          <Property Name="ProofOfAddress" Type="varchar(max)" />
+          <Property Name="InReceiptOfStateBenefits" Type="varchar(max)" />
+          <Property Name="ReferenceGUID" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="DataClaimBreachInitialForm">
           <Key>
@@ -199,6 +205,12 @@
           <Property Name="ContactNumber" Type="varchar(max)" />
           <Property Name="DateOfBirth" Type="datetime" />
           <Property Name="GuidNo" Type="varchar(max)" />
+          <Property Name="EmailSent" Type="bit" />
+          <Property Name="EmailSentDateTime" Type="datetime" />
+          <Property Name="IsLinkOpen" Type="bit" />
+          <Property Name="IsFormSubmitted" Type="bit" />
+          <Property Name="DateLinkOpen" Type="datetime" />
+          <Property Name="DateFormSubmitted" Type="datetime" />
         </EntityType>
         <EntityType Name="EmailScrutiny">
           <Key>
@@ -1487,6 +1499,12 @@ warning 6002: The table/view 'WEBDL.dbo.Staff_Details' does not have a primary k
           <Property Name="Answer11FilenameWitness2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="DateEntered" Type="DateTime" Precision="3" />
           <Property Name="ClientCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ContactNumber" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="LegalAidReference" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ProofOfIdFileName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ProofOfAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="InReceiptOfStateBenefits" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ReferenceGUID" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="DataClaimBreachInitialForm">
           <Key>
@@ -1501,6 +1519,12 @@ warning 6002: The table/view 'WEBDL.dbo.Staff_Details' does not have a primary k
           <Property Name="ContactNumber" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="DateOfBirth" Type="DateTime" Precision="3" />
           <Property Name="GuidNo" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="EmailSent" Type="Boolean" />
+          <Property Name="EmailSentDateTime" Type="DateTime" Precision="3" />
+          <Property Name="IsLinkOpen" Type="Boolean" />
+          <Property Name="IsFormSubmitted" Type="Boolean" />
+          <Property Name="DateLinkOpen" Type="DateTime" Precision="3" />
+          <Property Name="DateFormSubmitted" Type="DateTime" Precision="3" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2192,6 +2216,12 @@ warning 6002: The table/view 'WEBDL.dbo.Staff_Details' does not have a primary k
           <EntitySetMapping Name="DataClaimBreaches">
             <EntityTypeMapping TypeName="WEBDLModel.DataClaimBreach">
               <MappingFragment StoreEntitySet="DataClaimBreach">
+                <ScalarProperty Name="ReferenceGUID" ColumnName="ReferenceGUID" />
+                <ScalarProperty Name="InReceiptOfStateBenefits" ColumnName="InReceiptOfStateBenefits" />
+                <ScalarProperty Name="ProofOfAddress" ColumnName="ProofOfAddress" />
+                <ScalarProperty Name="ProofOfIdFileName" ColumnName="ProofOfIdFileName" />
+                <ScalarProperty Name="LegalAidReference" ColumnName="LegalAidReference" />
+                <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="ClientCode" ColumnName="ClientCode" />
                 <ScalarProperty Name="DateEntered" ColumnName="DateEntered" />
                 <ScalarProperty Name="Answer11FilenameWitness2" ColumnName="Answer11FilenameWitness2" />
@@ -2234,6 +2264,12 @@ warning 6002: The table/view 'WEBDL.dbo.Staff_Details' does not have a primary k
           <EntitySetMapping Name="DataClaimBreachInitialForms">
             <EntityTypeMapping TypeName="WEBDLModel.DataClaimBreachInitialForm">
               <MappingFragment StoreEntitySet="DataClaimBreachInitialForm">
+                <ScalarProperty Name="DateFormSubmitted" ColumnName="DateFormSubmitted" />
+                <ScalarProperty Name="DateLinkOpen" ColumnName="DateLinkOpen" />
+                <ScalarProperty Name="IsFormSubmitted" ColumnName="IsFormSubmitted" />
+                <ScalarProperty Name="IsLinkOpen" ColumnName="IsLinkOpen" />
+                <ScalarProperty Name="EmailSentDateTime" ColumnName="EmailSentDateTime" />
+                <ScalarProperty Name="EmailSent" ColumnName="EmailSent" />
                 <ScalarProperty Name="GuidNo" ColumnName="GuidNo" />
                 <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />

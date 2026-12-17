@@ -50,5 +50,11 @@ namespace DLWebsiteWithAuth
         public string Answer11FilenameWitness2 { get; set; }
         public Nullable<System.DateTime> DateEntered { get; set; }
         public string ClientCode { get; set; }
+        public string ContactNumber { get; set; }
+        public string LegalAidReference { get; set; }
+        public string ProofOfIdFileName { get; set; }
+        public string ProofOfAddress { get; set; }
+        public string InReceiptOfStateBenefits { get; set; }
+        public string ReferenceGUID { get; set; }
     }
 }

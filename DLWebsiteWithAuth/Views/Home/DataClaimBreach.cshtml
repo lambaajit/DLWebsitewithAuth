@@ -38,7 +38,7 @@
                 </li>
                 <li><b>Be honest</b> - Exaggeration will be exposed anddamages credibility</li>
             </ul>
-            
+            @Html.HiddenFor(x => x.ReferenceGUID)
             <span style="color:red !important">@ViewBag.ErorMsg</span>
         </thead>
         <tr>
@@ -58,8 +58,22 @@
         <tr>
             <td>Client Code<font class="required1">*</font></td>
             <td>
-                @Html.TextBoxFor(x => x.ClientCode, new { @class = "form-control", autocomplete = "off", required = "required" })
+                @Html.TextBoxFor(x => x.ClientCode, new { @class = "form-control", autocomplete = "off", required = "required", @readonly="readonly" })
                 @Html.ValidationMessageFor(x => x.email, null, new { @class = "validation-error" })
+            </td>
+        </tr>
+        <tr>
+            <td>Contact Number<font class="required1">*</font></td>
+            <td>
+                @Html.TextBoxFor(x => x.ContactNumber, new { @class = "form-control", autocomplete = "off", required = "required" })
+                @Html.ValidationMessageFor(x => x.ContactNumber, null, new { @class = "validation-error" })
+            </td>
+        </tr>
+        <tr>
+            <td>Legal Aid Reference</td>
+            <td>
+                @Html.TextBoxFor(x => x.LegalAidReference, new { @class = "form-control", autocomplete = "off" })
+                @Html.ValidationMessageFor(x => x.LegalAidReference, null, new { @class = "validation-error" })
             </td>
         </tr>
         <tr>
@@ -80,13 +94,13 @@
                 Evidence<font class="required1">*</font>
             </td>
             <td>
-                @Html.DropDownListFor(x => x.Answer1Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer1Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer1Evidence', 'Answer1Filename', true)" })
+                @Html.DropDownListFor(x => x.Answer1Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer1Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer1Evidence', 'Answer1FileUpload', true)" })
                 @Html.ValidationMessageFor(x => x.Answer1Evidence, null, new { @class = "validation-error" })
             </td>
         </tr>
-        <tr id="trAnswer1Filename" style="display:none">
+        <tr id="trAnswer1FileUpload" style="display:none">
             <td colspan="2">
-                Upload Evidence<font class="required1">*</font>
+                Upload Evidence (Max 10MB)<font class="required1">*</font>
                 <br />
                 <div class="upload-container" id="dropArea1">
 
@@ -96,15 +110,15 @@
                     <p>or click below to browse files</p>
 
                     <input type="file"
-                           name="Answer1Filename"
-                           id="Answer1Filename"
-                           onchange="ValidatingFileUpload('Answer1Filename')"
+                           name="Answer1FileUpload"
+                           id="Answer1FileUpload"
+                           onchange="ValidatingFileUpload('Answer1FileUpload')"
                            class="form-control file-input" />
 
 
                 </div>
 
-                @Html.ValidationMessageFor(x => x.Answer1Filename, null, new { @class = "validation-error" })
+                @Html.ValidationMessage("Answer1FileUpload", null, new { @class = "validation-error" })
             </td>
         </tr>
 
@@ -141,14 +155,14 @@
                 Evidence<font class="required1">*</font>
             </td>
             <td>
-                @Html.DropDownListFor(x => x.Answer3Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer3Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer3Evidence', 'Answer3Filename', true)" })
+                @Html.DropDownListFor(x => x.Answer3Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer3Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer3Evidence', 'Answer3FileUpload', true)" })
                 @Html.ValidationMessageFor(x => x.Answer3Evidence, null, new { @class = "validation-error" })
             </td>
         </tr>
-        <tr id="trAnswer3Filename" style="display:none">
+        <tr id="trAnswer3FileUpload" style="display:none">
 
             <td colspan="2">
-                Upload Evidence<font class="required1">*</font>
+                Upload Evidence (Max 10MB)<font class="required1">*</font>
                 <br />
                 <div class="upload-container" id="dropArea3">
 
@@ -158,15 +172,15 @@
                     <p>or click below to browse files</p>
 
                     <input type="file"
-                           name="Answer3Filename"
-                           id="Answer3Filename"
-                           onchange="ValidatingFileUpload('Answer3Filename')"
+                           name="Answer3FileUpload"
+                           id="Answer3FileUpload"
+                           onchange="ValidatingFileUpload('Answer3FileUpload')"
                            class="form-control file-input" />
 
 
                 </div>
 
-                @Html.ValidationMessageFor(x => x.Answer3Filename, null, new { @class = "validation-error" })
+                @Html.ValidationMessage("Answer3FileUpload", null, new { @class = "validation-error" })
             </td>
 
 
@@ -204,13 +218,13 @@
                 Evidence<font class="required1">*</font>
             </td>
             <td>
-                @Html.DropDownListFor(x => x.Answer4Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer4Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer4Evidence', 'Answer4Filename', true)" })
+                @Html.DropDownListFor(x => x.Answer4Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer4Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer4Evidence', 'Answer4FileUpload', true)" })
                 @Html.ValidationMessageFor(x => x.Answer4Evidence, null, new { @class = "validation-error" })
             </td>
         </tr>
-        <tr id="trAnswer4Filename" style="display:none">
+        <tr id="trAnswer4FileUpload" style="display:none">
             <td colspan="2">
-                Upload Evidence<font class="required1">*</font>
+                Upload Evidence (Max 10MB)<font class="required1">*</font>
                 <br />
                 <div class="upload-container" id="dropArea4">
 
@@ -220,15 +234,15 @@
                     <p>or click below to browse files</p>
 
                     <input type="file"
-                           name="Answer4Filename"
-                           onchange="ValidatingFileUpload('Answer4Filename')"
-                           id="Answer4Filename"
+                           name="Answer4FileUpload"
+                           onchange="ValidatingFileUpload('Answer4FileUpload')"
+                           id="Answer4FileUpload"
                            class="form-control file-input" />
 
 
                 </div>
 
-                @Html.ValidationMessageFor(x => x.Answer4Filename, null, new { @class = "validation-error" })
+                @Html.ValidationMessage("Answer4FileUpload", null, new { @class = "validation-error" })
             </td>
 
         </tr>
@@ -355,14 +369,14 @@
                 Evidence<font class="required1">*</font>
             </td>
             <td>
-                @Html.DropDownListFor(x => x.Answer10Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer10Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer10Evidence', 'Answer10Filename', true)" })
+                @Html.DropDownListFor(x => x.Answer10Evidence, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "Answer10Evidence", @class = "form-control", required = "required", onchange = "CheckValueAndMakeFieldMandatory('Yes', 'Answer10Evidence', 'Answer10FileUpload', true)" })
                 @Html.ValidationMessageFor(x => x.Answer10Evidence, null, new { @class = "validation-error" })
             </td>
         </tr>
-        <tr id="trAnswer10Filename" style="display:none">
+        <tr id="trAnswer10FileUpload" style="display:none">
 
             <td colspan="2">
-                Upload Evidence<font class="required1">*</font>
+                Upload Evidence (Max 10MB)<font class="required1">*</font>
                 <br />
                 <div class="upload-container" id="dropArea10">
 
@@ -372,15 +386,15 @@
                     <p>or click below to browse files</p>
 
                     <input type="file"
-                           name="Answer10Filename"
-                           onchange="ValidatingFileUpload('Answer10Filename')"
-                           id="Answer10Filename"
+                           name="Answer10FileUpload"
+                           onchange="ValidatingFileUpload('Answer10FileUpload')"
+                           id="Answer10FileUpload"
                            class="form-control file-input" />
 
 
                 </div>
 
-                @Html.ValidationMessageFor(x => x.Answer10Filename, null, new { @class = "validation-error" })
+                @Html.ValidationMessage("Answer10FileUpload", null, new { @class = "validation-error" })
             </td>
 
 
@@ -471,6 +485,60 @@
             </td>
         </tr>
 
+        <tr id="trProofOfIdFileUpload">
+            <td colspan="2">
+                Please supply ID (Passport/Driving Licence etc) (Max 10MB)<br />
+                <div class="upload-container" id="dropAreaProofId">
+
+                    <i class="fa fa-cloud-upload upload-icon"></i>
+
+                    <h3>Drag & Drop Files Here</h3>
+                    <p>or click below to browse files</p>
+
+                    <input type="file"
+                           name="ProofOfIdFileUpload"
+                           id="ProofOfIdFileUpload"
+                           onchange="ValidatingFileUpload('ProofOfIdFileUpload')"
+                           class="form-control file-input" />
+
+
+                </div>
+                @Html.ValidationMessage("ProofOfIdFileUpload", null, new { @class = "validation-error" })
+            </td>
+        </tr>
+
+
+        <tr id="trProofOfAddressFileUpload">
+            <td colspan="2">
+                Please supply Proof of Address dated within last three months. (e.g. Utility Bill) (Max 10MB)<br />
+                <div class="upload-container" id="dropAreaProofAddress">
+
+                    <i class="fa fa-cloud-upload upload-icon"></i>
+
+                    <h3>Drag & Drop Files Here</h3>
+                    <p>or click below to browse files</p>
+
+                    <input type="file"
+                           name="ProofOfAddressFileUpload"
+                           id="ProofOfAddressFileUpload"
+                           onchange="ValidatingFileUpload('ProofOfAddressFileUpload')"
+                           class="form-control file-input" />
+
+                </div>
+                @Html.ValidationMessage("ProofOfAddressFileUpload", null, new { @class = "validation-error" })
+            </td>
+        </tr>
+
+        <tr id="trAnswer11EvidenceWitness2">
+            <td>
+                Are you currently in receipt of state benefits?:
+                <font class="required1">*</font>
+            </td>
+            <td>
+                @Html.DropDownListFor(x => x.InReceiptOfStateBenefits, new List<SelectListItem>() { new SelectListItem() { Text = "Yes", Value = "Yes" }, new SelectListItem() { Text = "No", Value = "No" } }, "Please Select", new { id = "InReceiptOfStateBenefits", @class = "form-control", required="required" })
+                @Html.ValidationMessageFor(x => x.InReceiptOfStateBenefits, null, new { @class = "validation-error" })
+            </td>
+        </tr>
 
         <tr>
             <td colspan="2" style="text-align:center;">
@@ -529,7 +597,7 @@
             function ValidatingFileUpload(controlId) {
 
                 var _control = $('#' + controlId);
-                const maxSize = 15 * 1024 * 1024; // 15 MB
+                const maxSize = 10 * 1024 * 1024; // 10 MB
 
                 for (let i = 0; i < _control[0].files.length; i++) {
                     if (_control[0].files[i].size > maxSize) {
@@ -569,7 +637,7 @@
 
 
             const dropArea1 = document.getElementById("dropArea1");
-            const fileInput1 = document.getElementById("Answer1Filename");
+            const fileInput1 = document.getElementById("Answer1FileUpload");
 
             dropArea1.addEventListener("click", function () {
                 fileInput1.click();
@@ -598,7 +666,7 @@
 
 
             const dropArea3 = document.getElementById("dropArea3");
-            const fileInput3 = document.getElementById("Answer3Filename");
+            const fileInput3 = document.getElementById("Answer3FileUpload");
 
             dropArea3.addEventListener("click", function () {
                 fileInput3.click();
@@ -626,7 +694,7 @@
 
 
             const dropArea4 = document.getElementById("dropArea4");
-            const fileInput4 = document.getElementById("Answer4Filename");
+            const fileInput4 = document.getElementById("Answer4FileUpload");
 
             dropArea4.addEventListener("click", function () {
                 fileInput4.click();
@@ -656,7 +724,7 @@
 
 
             const dropArea10 = document.getElementById("dropArea10");
-            const fileInput10 = document.getElementById("Answer10Filename");
+            const fileInput10 = document.getElementById("Answer10FileUpload");
 
             dropArea10.addEventListener("click", function () {
                 fileInput10.click();
@@ -681,6 +749,66 @@
                     fileInput10.files = e.dataTransfer.files;
                 }
             });
+
+
+
+            const dropAreaProofId = document.getElementById("dropAreaProofId");
+            const fileInputProofOfId = document.getElementById("ProofOfIdFileUpload");
+
+            dropAreaProofId.addEventListener("click", function () {
+                fileInputProofOfId.click();
+            });
+
+
+
+            dropAreaProofId.addEventListener("dragover", function (e) {
+                e.preventDefault();
+                dropAreaProofId.classList.add("dragover");
+            });
+
+            dropAreaProofId.addEventListener("dragleave", function () {
+                dropAreaProofId.classList.remove("dragover");
+            });
+
+            dropAreaProofId.addEventListener("drop", function (e) {
+                e.preventDefault();
+                dropAreaProofId.classList.remove("dragover");
+
+                if (e.dataTransfer.files.length > 0) {
+                    fileInputProofOfId.files = e.dataTransfer.files;
+                }
+            });
+
+
+
+
+            const dropAreaProofAddress = document.getElementById("dropAreaProofAddress");
+            const fileInputProofOfAddressFileUpload = document.getElementById("ProofOfAddressFileUpload");
+
+            dropAreaProofAddress.addEventListener("click", function () {
+                fileInputProofOfAddressFileUpload.click();
+            });
+
+
+
+            dropAreaProofAddress.addEventListener("dragover", function (e) {
+                e.preventDefault();
+                dropAreaProofAddress.classList.add("dragover");
+            });
+
+            dropAreaProofAddress.addEventListener("dragleave", function () {
+                dropAreaProofAddress.classList.remove("dragover");
+            });
+
+            dropAreaProofAddress.addEventListener("drop", function (e) {
+                e.preventDefault();
+                dropAreaProofAddress.classList.remove("dragover");
+
+                if (e.dataTransfer.files.length > 0) {
+                    fileInputProofOfAddressFileUpload.files = e.dataTransfer.files;
+                }
+            });
+
 
 
 
